@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Atelier Minéral</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --bg:#1b1410;
+    --panel:#241c16;
+    --panel2:#2c221b;
+    --text:#f3e8dc;
+    --muted:#c7b6a4;
+    --accent:#c49a6c;
+    --accent2:#8a6b4f;
+    --border:#3a2c23;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Inter, sans-serif;
+}
+
+body{
+    background:
+      radial-gradient(circle at 20% 0%, #2b2019 0%, transparent 45%),
+      radial-gradient(circle at 80% 60%, #1a140f 0%, transparent 50%),
+      var(--bg);
+    color:var(--text);
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:40px;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    width:600px;
+    height:600px;
+    background:radial-gradient(circle, rgba(196,154,108,0.18), transparent 60%);
+    top:-200px;
+    left:-200px;
+    filter:blur(50px);
+}
+
+.hero::after{
+    content:"";
+    position:absolute;
+    width:500px;
+    height:500px;
+    background:radial-gradient(circle, rgba(138,107,79,0.15), transparent 60%);
+    bottom:-200px;
+    right:-200px;
+    filter:blur(60px);
+}
+
+.hero h1{
+    font-size:3.4rem;
+    font-weight:500;
+    letter-spacing:1px;
+}
+
+.hero p{
+    margin-top:18px;
+    color:var(--muted);
+    max-width:700px;
+    line-height:1.8;
+}
+
+.btn{
+    margin-top:30px;
+    padding:12px 28px;
+    border:1px solid var(--accent);
+    background:transparent;
+    color:var(--text);
+    cursor:pointer;
+    transition:0.3s;
+    letter-spacing:1px;
+}
+
+.btn:hover{
+    background:var(--accent);
+    color:#1b1410;
+}
+
+/* SECTIONS */
+section{
+    padding:90px 20px;
+    max-width:1100px;
+    margin:auto;
+}
+
+h2{
+    text-align:center;
+    font-weight:500;
+    font-size:1.8rem;
+    margin-bottom:50px;
+}
+
+/* GRID */
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+/* CARDS */
+.card{
+    background:var(--panel);
+    border:1px solid var(--border);
+    padding:22px;
+    transition:0.35s;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+    border-color:var(--accent);
+}
+
+.card h3{
+    margin-bottom:10px;
+    font-weight:500;
+}
+
+.card p{
+    color:var(--muted);
+    line-height:1.6;
+}
+
+/* ABOUT */
+.about{
+    text-align:center;
+    max-width:850px;
+    margin:auto;
+    color:var(--muted);
+    line-height:1.9;
+}
+
+/* GALLERY */
+.gallery img{
+    width:100%;
+    height:240px;
+    object-fit:cover;
+    border:1px solid var(--border);
+    transition:0.4s;
+    filter:contrast(1.05) saturate(0.95);
+}
+
+.gallery img:hover{
+    transform:scale(1.03);
+    box-shadow:0 25px 45px rgba(0,0,0,0.4);
+}
+
+/* CONTACT */
+.contact{
+    background:var(--panel2);
+    border-top:1px solid var(--border);
+    text-align:center;
+}
+
+.contact-box{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:12px;
+    color:var(--muted);
+}
+
+.whatsapp{
+    margin-top:12px;
+    padding:12px 26px;
+    border:1px solid #25D366;
+    color:#25D366;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.whatsapp:hover{
+    background:#25D366;
+    color:#1b1410;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:25px;
+    color:#a8927f;
+    border-top:1px solid var(--border);
+}
+
+/* FADE */
+.fade{
+    opacity:0;
+    transform:translateY(20px);
+    transition:0.8s ease;
+}
+
+.fade.show{
+    opacity:1;
+    transform:translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<div class="hero">
+    <div>
+        <h1>Atelier Minéral</h1>
+        <p>
+            Travail artisanal de pierres naturelles et marbrerie haut de gamme.
+            Une esthétique brute, chaude et profondément minérale.
+        </p>
+        <button class="btn" onclick="scrollToSection('about')">Découvrir</button>
+    </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="fade">
+    <h2>À propos</h2>
+    <p class="about">
+        Sélection et travail de pierres naturelles issues de carrières et blocs bruts.
+        Chaque matériau est choisi pour ses veines, sa texture et son identité unique.
+        Basé à Saint-Denis, France.
+    </p>
+</section>
+
+<!-- EXPERTISE -->
+<section class="fade">
+    <h2>Expertise</h2>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Sélection</h3>
+            <p>Pierres naturelles premium issues de carrière.</p>
+        </div>
+
+        <div class="card">
+            <h3>Travail</h3>
+            <p>Transformation artisanale et finitions précises.</p>
+        </div>
+
+        <div class="card">
+            <h3>Conseil</h3>
+            <p>Accompagnement personnalisé sur vos projets.</p>
+        </div>
+
+        <div class="card">
+            <h3>Pose</h3>
+            <p>Mise en valeur et intégration dans vos espaces.</p>
+        </div>
+    </div>
+</section>
+
+<!-- GALLERY -->
+<section class="fade">
+    <h2>Collections</h2>
+
+    <div class="grid gallery">
+
+        <img src="https://images.unsplash.com/photo-1615873968403-89e068629265"/>
+        <img src="https://images.unsplash.com/photo-1588854337221-4cf9fa96059c"/>
+        <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0"/>
+        <img src="https://images.unsplash.com/photo-1602526212478-8c0a2a7c1a8d"/>
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c"/>
+        <img src="https://images.unsplash.com/photo-1616627985542-3c0c3a8d8b7a"/>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact fade">
+    <h2>Contact</h2>
+
+    <div class="contact-box">
+        <div>Saint-Denis, France</div>
+        <div>Réponse rapide</div>
+
+        <a class="whatsapp"
+           href="https://wa.me/33676124316?text=Bonjour%20je%20souhaite%20des%20informations"
+           target="_blank">
+           06 76 12 43 16
+        </a>
+    </div>
+</section>
+
+<footer>
+    Atelier Minéral — Saint-Denis, France
+</footer>
+
+<script>
+function scrollToSection(id){
+    document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+
+const observer = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+        if(e.isIntersecting) e.target.classList.add("show");
+    });
+});
+
+document.querySelectorAll(".fade").forEach(el=>observer.observe(el));
+</script>
+
+</body>
+</html>
