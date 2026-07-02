@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Atelier Minéral</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -15,7 +15,6 @@
     --text:#f3e8dc;
     --muted:#c7b6a4;
     --accent:#c49a6c;
-    --accent2:#8a6b4f;
     --border:#3a2c23;
 }
 
@@ -43,53 +42,27 @@ body{
     text-align:center;
     padding:40px;
     position:relative;
-    overflow:hidden;
-}
-
-.hero::before{
-    content:"";
-    position:absolute;
-    width:600px;
-    height:600px;
-    background:radial-gradient(circle, rgba(196,154,108,0.18), transparent 60%);
-    top:-200px;
-    left:-200px;
-    filter:blur(50px);
-}
-
-.hero::after{
-    content:"";
-    position:absolute;
-    width:500px;
-    height:500px;
-    background:radial-gradient(circle, rgba(138,107,79,0.15), transparent 60%);
-    bottom:-200px;
-    right:-200px;
-    filter:blur(60px);
 }
 
 .hero h1{
-    font-size:3.4rem;
+    font-size:3.2rem;
     font-weight:500;
-    letter-spacing:1px;
 }
 
 .hero p{
-    margin-top:18px;
+    margin-top:15px;
     color:var(--muted);
     max-width:700px;
-    line-height:1.8;
+    line-height:1.7;
 }
 
 .btn{
-    margin-top:30px;
-    padding:12px 28px;
+    margin-top:25px;
+    padding:12px 26px;
     border:1px solid var(--accent);
     background:transparent;
     color:var(--text);
     cursor:pointer;
-    transition:0.3s;
-    letter-spacing:1px;
 }
 
 .btn:hover{
@@ -106,9 +79,8 @@ section{
 
 h2{
     text-align:center;
-    font-weight:500;
-    font-size:1.8rem;
     margin-bottom:50px;
+    font-weight:500;
 }
 
 /* GRID */
@@ -118,75 +90,56 @@ h2{
     gap:25px;
 }
 
-/* CARDS */
+/* CARD */
 .card{
     background:var(--panel);
     border:1px solid var(--border);
-    padding:22px;
-    transition:0.35s;
-}
-
-.card:hover{
-    transform:translateY(-6px);
-    border-color:var(--accent);
-}
-
-.card h3{
-    margin-bottom:10px;
-    font-weight:500;
-}
-
-.card p{
-    color:var(--muted);
-    line-height:1.6;
+    padding:20px;
 }
 
 /* ABOUT */
 .about{
     text-align:center;
-    max-width:850px;
-    margin:auto;
     color:var(--muted);
-    line-height:1.9;
+    max-width:800px;
+    margin:auto;
+    line-height:1.8;
 }
 
-/* GALLERY */
+/* IMAGES */
 .gallery img{
     width:100%;
     height:240px;
     object-fit:cover;
     border:1px solid var(--border);
-    transition:0.4s;
-    filter:contrast(1.05) saturate(0.95);
+    transition:0.3s;
 }
 
 .gallery img:hover{
     transform:scale(1.03);
-    box-shadow:0 25px 45px rgba(0,0,0,0.4);
 }
 
 /* CONTACT */
 .contact{
+    text-align:center;
     background:var(--panel2);
     border-top:1px solid var(--border);
-    text-align:center;
 }
 
 .contact-box{
     display:flex;
     flex-direction:column;
+    gap:10px;
     align-items:center;
-    gap:12px;
     color:var(--muted);
 }
 
 .whatsapp{
-    margin-top:12px;
-    padding:12px 26px;
+    margin-top:10px;
+    padding:12px 24px;
     border:1px solid #25D366;
     color:#25D366;
     text-decoration:none;
-    transition:0.3s;
 }
 
 .whatsapp:hover{
@@ -201,18 +154,6 @@ footer{
     color:#a8927f;
     border-top:1px solid var(--border);
 }
-
-/* FADE */
-.fade{
-    opacity:0;
-    transform:translateY(20px);
-    transition:0.8s ease;
-}
-
-.fade.show{
-    opacity:1;
-    transform:translateY(0);
-}
 </style>
 </head>
 
@@ -222,100 +163,64 @@ footer{
 <div class="hero">
     <div>
         <h1>Atelier Minéral</h1>
-        <p>
-            Travail artisanal de pierres naturelles et marbrerie haut de gamme.
-            Une esthétique brute, chaude et profondément minérale.
-        </p>
-        <button class="btn" onclick="scrollToSection('about')">Découvrir</button>
+        <p>Travail artisanal de pierres naturelles et marbrerie haut de gamme.</p>
+        <button class="btn" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">
+            Découvrir
+        </button>
     </div>
 </div>
 
 <!-- ABOUT -->
-<section id="about" class="fade">
+<section id="about">
     <h2>À propos</h2>
     <p class="about">
-        Sélection et travail de pierres naturelles issues de carrières et blocs bruts.
-        Chaque matériau est choisi pour ses veines, sa texture et son identité unique.
-        Basé à Saint-Denis, France.
+        Travail de pierres naturelles issues de carrières.
+        Basé en Île-de-France.
     </p>
 </section>
 
 <!-- EXPERTISE -->
-<section class="fade">
+<section>
     <h2>Expertise</h2>
 
     <div class="grid">
-        <div class="card">
-            <h3>Sélection</h3>
-            <p>Pierres naturelles premium issues de carrière.</p>
-        </div>
-
-        <div class="card">
-            <h3>Travail</h3>
-            <p>Transformation artisanale et finitions précises.</p>
-        </div>
-
-        <div class="card">
-            <h3>Conseil</h3>
-            <p>Accompagnement personnalisé sur vos projets.</p>
-        </div>
-
-        <div class="card">
-            <h3>Pose</h3>
-            <p>Mise en valeur et intégration dans vos espaces.</p>
-        </div>
+        <div class="card">Sélection de pierres</div>
+        <div class="card">Travail artisanal</div>
+        <div class="card">Conseil projet</div>
+        <div class="card">Pose & finition</div>
     </div>
 </section>
 
 <!-- GALLERY -->
-<section class="fade">
+<section>
     <h2>Collections</h2>
 
     <div class="grid gallery">
-
-        <img src="https://images.unsplash.com/photo-1615873968403-89e068629265"/>
-        <img src="https://images.unsplash.com/photo-1588854337221-4cf9fa96059c"/>
-        <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0"/>
-        <img src="https://images.unsplash.com/photo-1602526212478-8c0a2a7c1a8d"/>
-        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c"/>
-        <img src="https://images.unsplash.com/photo-1616627985542-3c0c3a8d8b7a"/>
-
+        <img src="images/img1.jpg">
+        <img src="images/img2.jpg">
+        <img src="images/img3.jpg">
     </div>
 </section>
 
 <!-- CONTACT -->
-<section class="contact fade">
+<section class="contact">
     <h2>Contact</h2>
 
     <div class="contact-box">
-        <div>Saint-Denis, France</div>
+        <div>Île-de-France</div>
         <div>Réponse rapide</div>
 
         <a class="whatsapp"
-           href="https://wa.me/33676124316?text=Bonjour%20je%20souhaite%20des%20informations"
+           href="https://wa.me/33676124316"
            target="_blank">
-           06 76 12 43 16
+            06 76 12 43 16
         </a>
     </div>
 </section>
 
 <footer>
-    Atelier Minéral — Saint-Denis, France
+    Atelier Minéral — Île-de-France
 </footer>
-
-<script>
-function scrollToSection(id){
-    document.getElementById(id).scrollIntoView({behavior:"smooth"});
-}
-
-const observer = new IntersectionObserver(entries=>{
-    entries.forEach(e=>{
-        if(e.isIntersecting) e.target.classList.add("show");
-    });
-});
-
-document.querySelectorAll(".fade").forEach(el=>observer.observe(el));
-</script>
 
 </body>
 </html>
